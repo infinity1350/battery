@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>battery_monitor</name>
+  <version>1.0.0</version>
+  <description>
+    Reads battery State-of-Charge values from a serial device and publishes
+    them as std_msgs/Float64 on /battery_percentage and /robot_battery_percentage.
+  </description>
+
+  <maintainer email="you@example.com">Your Name</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+
+  <!-- Python serial library (install via: pip install pyserial) -->
+  <exec_depend>python3-serial</exec_depend>
+
+  <export/>
+</package>

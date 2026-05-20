@@ -1,0 +1,43 @@
+<launch>
+  <!-- ===== Arguments (override from command line) ===== -->
+  <!-- serial -->
+  <arg name="serial_port" default="/dev/ttyACM0" />
+  <arg name="baud_rate"   default="115200" />
+
+  <!-- RNS connection -->
+  <arg name="rns_base_url" default="http://localhost:8000/api/v1" />
+  <arg name="rns_username" default="admin" />
+  <arg name="rns_password" default="admin" />
+
+  <!-- trail trigger settings -->
+  <arg name="rns_linear_velocity"        default="0.7" />
+  <arg name="rns_angular_velocity"       default="0.3" />
+  <arg name="rns_start_at_nearest_point" default="true" />
+  <arg name="trigger_cooldown_sec"       default="0.5" />
+
+  <node pkg="battery_monitor"
+        type="battery_monitor_node.py"
+        name="battery_monitor"
+        output="screen">
+    <!-- Override these from the command line:
+         roslaunch battery_monitor battery_monitor.launch serial_port:=/dev/ttyUSB0 -->
+
+    <!-- serial -->
+    <param name="serial_port" value="$(arg serial_port)" />
+    <param name="baud_rate"   value="$(arg baud_rate)" />
+
+    <!-- RNS connection -->
+    <param name="rns_base_url" value="$(arg rns_base_url)" />
+    <param name="rns_username" value="$(arg rns_username)" />
+    <param name="rns_password" value="$(arg rns_password)" />
+
+    <!-- trail sequence: EMPTY DROP -> FULL PICKUP -> FULL DROP -->
+    <rosparam param="trail_ids">["6a0d78065b6737d42f4117ca", "6a0d78655b673724454117cb", "6a0d79515b673753b34117cc"]</rosparam>
+
+    <!-- speeds and trigger behaviour -->
+    <param name="rns_linear_velocity"        value="$(arg rns_linear_velocity)" />
+    <param name="rns_angular_velocity"       value="$(arg rns_angular_velocity)" />
+    <param name="rns_start_at_nearest_point" value="$(arg rns_start_at_nearest_point)" />
+    <param name="trigger_cooldown_sec"       value="$(arg trigger_cooldown_sec)" />
+  </node>
+</launch>
